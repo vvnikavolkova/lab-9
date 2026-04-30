@@ -1,0 +1,52 @@
+<html>
+    <head>
+        <title>Портфолио разработчика</title>
+        <link rel="stylesheet" href="static_lab9/main_lab9.css">
+        <script type="text/javascript" src="static_lab9/main_lab9.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <h1>Портфолио разработчика</h1>
+            <p>Мои проекты и ссылки на рабочие репозитории</p>
+        </header>
+
+        <main>
+            <section class="form-block">
+                <h2>Добавить проект</h2>
+
+                <form onsubmit="addProject(); return false;">
+                    <input type="text" id="title" placeholder="Название проекта">
+                    <input type="url" id="link" placeholder="Ссылка на репозиторий">
+                    <button type="submit">Добавить</button>
+                </form>
+            </section>
+
+            <section>
+                <h2>Мои проекты:</h2>
+                <button class="clear-btn" onclick="clearProjects()">
+                    Очистить всё
+                </button>
+                <ul>
+                    {% for project in my_projects %}
+                        <li>
+                            <div class="project-title">
+                                {{ project.title }}
+                            </div>
+
+                            <div>
+                                <a href="{{ project.link }}" target="_blank">
+                                    {{ project.link }}
+                                </a>
+                            </div>
+
+                            <button data-id="{{ project.id }}" onclick="deleteProject(this)">
+                                Удалить
+                            </button>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>
